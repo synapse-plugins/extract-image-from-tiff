@@ -55,7 +55,8 @@ def test_tiff_source_extracts_every_frame_locally(source_root) -> None:
     try:
         assert result.success, result.error
         frames = [entry['files']['image_1'] for entry in context.organized_files]
-        assert [p.name for p in frames] == ['scan_0000.png', 'scan_0001.png', 'scan_0002.png']
+        # SYN-4589: '{원본파일명}_{index#}.파일포맷', 번호는 1부터 (SYN-8335)
+        assert [p.name for p in frames] == ['scan_1.png', 'scan_2.png', 'scan_3.png']
         assert all(isinstance(p, Path) and p.stat().st_size > 0 for p in frames)
         assert {entry['meta']['origin_file_name'] for entry in context.organized_files} == {'scan.tif'}
         if not isinstance(source_root, os.PathLike):

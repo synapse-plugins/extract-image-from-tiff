@@ -25,9 +25,9 @@ TIFF는 한 파일에 여러 프레임(페이지)을 담을 수 있습니다. �
 
 ```mermaid
 flowchart LR
-    T["sample.tiff<br/>(N개 프레임)"] --> F0["sample_0000.png"]
-    T --> F1["sample_0001.png"]
-    T --> FN["sample_000N.png"]
+    T["sample.tiff<br/>(N개 프레임)"] --> F0["sample_1.png"]
+    T --> F1["sample_2.png"]
+    T --> FN["sample_N.png"]
     F0 --> DU["각 프레임 → 데이터 유닛"]
     F1 --> DU
     FN --> DU
@@ -39,7 +39,7 @@ flowchart LR
 | --- | --- |
 | 대상 확장자 | `.tif`, `.tiff` |
 | 출력 형식 | `png`(기본) 또는 `jpg` |
-| 프레임 파일명 | `{원본stem}_{프레임번호:04d}.{ext}` |
+| 프레임 파일명 | `{원본stem}_{프레임번호}.{ext}`, 번호는 1부터 (SYN-4589) |
 | 색 모드 최적화 | JPG→RGB / PNG→투명도 있으면 RGBA·없으면 RGB |
 
 ---
@@ -108,7 +108,7 @@ flowchart TD
     N --> LOOP{"프레임 i = 0 … N-1"}
     LOOP --> SEEK["img.seek(i) → copy"]
     SEEK --> MODE["_optimize_image_mode()<br/>출력 포맷별 색 모드 변환"]
-    MODE --> SAVE["{stem}_{i:04d}.{ext} 저장"]
+    MODE --> SAVE["{stem}_{i+1}.{ext} 저장"]
     SAVE --> PROG{"100프레임마다"}
     PROG -->|예| LOG["진행률 로그"]
     PROG -->|아니오| LOOP
