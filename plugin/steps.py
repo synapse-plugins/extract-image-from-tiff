@@ -227,7 +227,7 @@ class ExtractTiffImagesStep(BaseStep[UploadContext]):
                         img.seek(i)
                         current_img = self._optimize_image_mode(img.copy(), output_format)
 
-                        frame_filename = f'{stem}_{i:04d}{ext}'
+                        frame_filename = f'{stem}_{i + 1}{ext}'
                         frame_path = output_dir / frame_filename
                         current_img.save(str(frame_path), pil_format)
                         extracted_files.append(str(frame_path))
