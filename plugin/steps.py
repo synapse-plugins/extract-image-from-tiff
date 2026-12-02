@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import os
 import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +42,7 @@ class ExtractTiffImagesStep(BaseStep[UploadContext]):
             for file_path in file_group.get('files', {}).values():
                 if isinstance(file_path, list):
                     file_path = file_path[0] if file_path else None
-                if file_path and Path(file_path).suffix.lower() in self.TIFF_EXTENSIONS:
+                if file_path and file_path.suffix.lower() in self.TIFF_EXTENSIONS:
                     return False
         return True
 
@@ -65,7 +66,6 @@ class ExtractTiffImagesStep(BaseStep[UploadContext]):
                     if file_path is None:
                         continue
 
-                    file_path = Path(file_path)
                     if file_path.suffix.lower() not in self.TIFF_EXTENSIONS:
                         processed_files.append(file_group)
                         continue
@@ -135,6 +135,8 @@ class ExtractTiffImagesStep(BaseStep[UploadContext]):
 
     def _create_temp_directory(self, context: UploadContext) -> Path:
         base = context.pathlib_cwd if context.pathlib_cwd else Path(os.getcwd())
+        if not isinstance(base, os.PathLike):
+            return Path(tempfile.mkdtemp(prefix='temp_tiff_images_'))
         temp_dir = base / 'temp_tiff_images'
         temp_dir.mkdir(parents=True, exist_ok=True)
         return temp_dir
